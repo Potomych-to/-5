@@ -82,10 +82,13 @@ header{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(255,253,249,.
 
 /* О видах чая */
 .about{background:var(--beige)}
-.type{background:#fffdf9;border-radius:var(--radius);padding:26px;border:1px solid var(--beige-d);transition:transform .35s,box-shadow .35s}
+.type{background:#fffdf9;border-radius:var(--radius);padding:0;border:1px solid var(--beige-d);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
 .type:hover{transform:scale(1.02);box-shadow:var(--shadow)}
-.type-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.type-ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:#fff;background:var(--green)}
+.type-media{position:relative}
+.type-media img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--beige-d)}
+.type-body{padding:0 26px 26px;flex:1;display:flex;flex-direction:column}
+.type-head{display:flex;align-items:center;gap:14px;margin:14px 0 16px}
+.type-ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:#fff;background:var(--green);border:3px solid #fffdf9;box-shadow:0 6px 16px rgba(47,74,58,.18);flex:none;margin-top:-40px}
 .type ul{list-style:none;display:grid;gap:10px;font-size:.93rem}
 .type li{display:flex;gap:10px}
 .type li i{color:var(--brown);width:18px;margin-top:4px;text-align:center}
@@ -223,12 +226,12 @@ const products=[
  {n:'Горный луг',t:'Травяной',d:'Ромашка, мята и лимонная мелисса — для спокойного вечера.',p:'620 ₽',u:'100 г',i:'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=70'}
 ];
 const types=[
- {n:'Зелёный',ic:'fa-leaf',o:'Китай, Япония — родина классической чайной традиции.',v:'Травяной, свежий, с цветочными и ореховыми нотами.',e:'Тонизирует, даёт ясность и мягкую бодрость.',c:'75–80 °C'},
- {n:'Чёрный',ic:'fa-mug-hot',o:'Китай и Индия (Ассам, Дарджилинг).',v:'Насыщенный, солодовый, с дымными и шоколадными нотами.',e:'Бодрит, согревает, повышает концентрацию.',c:'95–100 °C'},
- {n:'Улун',ic:'fa-spa',o:'Фуцзянь и Тайвань, полуферментированный чай.',v:'От цветочно-сливочного до жареного и медового.',e:'Поддерживает пищеварение, мягкий тонус.',c:'85–95 °C'},
- {n:'Белый',ic:'fa-snowflake',o:'Провинция Фуцзянь, минимальная обработка листа.',v:'Нежный, цветочный, с лёгкой фруктовой сладостью.',e:'Мягкий антиоксидантный и освежающий эффект.',c:'75–85 °C'},
- {n:'Пуэр',ic:'fa-mountain',o:'Юньнань, выдержанный постферментированный чай.',v:'Землистый, древесный, с нотами какао и сухофруктов.',e:'Помогает пищеварению после плотной еды.',c:'95–100 °C'},
- {n:'Травяной',ic:'fa-seedling',o:'Травы, цветы и ягоды со всего мира.',v:'Цитрусовые, мятные и цветочные ноты.',e:'Расслабляет, успокаивает, подходит на вечер.',c:'90–95 °C'}
+ {n:'Зелёный',ic:'fa-leaf',o:'Китай, Япония — родина классической чайной традиции.',v:'Травяной, свежий, с цветочными и ореховыми нотами.',e:'Тонизирует, даёт ясность и мягкую бодрость.',c:'75–80 °C',i:'https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&fit=crop&w=800&q=70'},
+ {n:'Чёрный',ic:'fa-mug-hot',o:'Китай и Индия (Ассам, Дарджилинг).',v:'Насыщенный, солодовый, с дымными и шоколадными нотами.',e:'Бодрит, согревает, повышает концентрацию.',c:'95–100 °C',i:'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=800&q=70'},
+ {n:'Улун',ic:'fa-spa',o:'Фуцзянь и Тайвань, полуферментированный чай.',v:'От цветочно-сливочного до жареного и медового.',e:'Поддерживает пищеварение, мягкий тонус.',c:'85–95 °C',i:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=70'},
+ {n:'Белый',ic:'fa-snowflake',o:'Провинция Фуцзянь, минимальная обработка листа.',v:'Нежный, цветочный, с лёгкой фруктовой сладостью.',e:'Мягкий антиоксидантный и освежающий эффект.',c:'75–85 °C',i:'https://images.unsplash.com/photo-1563911892437-1feda0179e1b?auto=format&fit=crop&w=800&q=70'},
+ {n:'Пуэр',ic:'fa-mountain',o:'Юньнань, выдержанный постферментированный чай.',v:'Землистый, древесный, с нотами какао и сухофруктов.',e:'Помогает пищеварению после плотной еды.',c:'95–100 °C',i:'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=70'},
+ {n:'Травяной',ic:'fa-seedling',o:'Травы, цветы и ягоды со всего мира.',v:'Цитрусовые, мятные и цветочные ноты.',e:'Расслабляет, успокаивает, подходит на вечер.',c:'90–95 °C',i:'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=70'}
 ];
 
 const el=s=>document.querySelector(s);
@@ -245,13 +248,16 @@ el('#products').innerHTML=products.map(x=>`
  </article>`).join('');
 el('#types').innerHTML=types.map(x=>`
  <article class="type reveal">
-  <div class="type-head"><div class="type-ico"><i class="fa-solid ${x.ic}"></i></div><h3>${x.n} чай</h3></div>
-  <ul>
-   <li><i class="fa-solid fa-globe"></i><span><b>Происхождение:</b> ${x.o}</span></li>
-   <li><i class="fa-solid fa-wine-glass"></i><span><b>Вкус:</b> ${x.v}</span></li>
-   <li><i class="fa-solid fa-heart-pulse"></i><span><b>Эффект:</b> ${x.e}</span></li>
-   <li><i class="fa-solid fa-temperature-half"></i><span><b>Заваривание:</b> ${x.c}</span></li>
-  </ul>
+  <div class="type-media"><img src="${x.i}" alt="${x.n} чай" loading="lazy"></div>
+  <div class="type-body">
+   <div class="type-head"><div class="type-ico"><i class="fa-solid ${x.ic}"></i></div><h3>${x.n} чай</h3></div>
+   <ul>
+    <li><i class="fa-solid fa-globe"></i><span><b>Происхождение:</b> ${x.o}</span></li>
+    <li><i class="fa-solid fa-wine-glass"></i><span><b>Вкус:</b> ${x.v}</span></li>
+    <li><i class="fa-solid fa-heart-pulse"></i><span><b>Эффект:</b> ${x.e}</span></li>
+    <li><i class="fa-solid fa-temperature-half"></i><span><b>Заваривание:</b> ${x.c}</span></li>
+   </ul>
+  </div>
  </article>`).join('');
 
 /* Корзина */
